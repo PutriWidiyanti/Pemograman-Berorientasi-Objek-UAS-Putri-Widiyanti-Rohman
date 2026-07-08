@@ -1,0 +1,74 @@
+@model MonitoringSampahSmartCity.Models.Petugas
+<main class="dashboard-content">
+    <div class="container-fluid px-3 px-lg-4 py-4">
+        <div class="page-heading">
+            <div class="page-heading-copy">
+                <span class="page-icon"><i class="bi bi-ui-checks-grid" aria-hidden="true"></i></span>
+                <div>
+                    <p class="eyebrow mb-1">Data Baru</p>
+                    <h1 class="h3 mb-1">Tambah Data Petugas</h1>
+                    <p class="text-muted mb-0">Lengkapi informasi petugas baru untuk mulai para petugas di area
+                        kerjanya.</p>
+                    </div>
+                </div>
+
+            </div>
+            <section class="row g-3">
+
+                <form id="createForm" class="panel needs-validation" asp-controller="Petugas" asp-action="Create"
+                      method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="h5 mb-1 section-title"><i class="bi bi-ui-checks-grid"
+                                                                     aria-hidden="true"></i><span>Form Tambah Data</span></h2>
+                                <p class="text-muted mb-0">Masukkan data petugas dengan
+                                    benar sebelum disimpan.</p>
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-12"><label asp-for="NamaPetugas" class="form-label">Nama Petugas</label><input
+                                    asp-for="NamaPetugas" class="form-control" required>
+                                    <span asp-validation-for="NamaPetugas" class="text-danger"></span>
+                                </div>
+                                <div class="col-12"><label asp-for="AreaKerja" class="form-label">Area Kerja</label><textarea
+                                    asp-for="AreaKerja" class="form-control" rows="5" required></textarea>
+                                    <span asp-validation-for="AreaKerja" class="text-danger"></span>
+                                </div>
+                                <div class="d-flex justify-content-end mt-4">
+                                    <div class="d-flex gap-2">
+                                        <a asp-action="Index" asp-controller="Petugas" class="btn btn-outline-secondary">
+
+                                            Kembali
+
+                                        </a><span></span>
+                                        <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                                data-bs-target="#confirmModal"><i class="bi bi-send" aria-hidden="true"></i> Simpan
+                                            Data</button>
+                                        </div>
+
+                                    </div>
+                                    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel"
+                                         aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h2 class="modal-title h5" id="confirmModalLabel">Konfirmasi Penyimpanan</h2><button
+                                                    type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">Apakah Anda yakin ingin menyimpan data petugas ini ?</div>
+                                                <div class="modal-footer"><button type="button" class="btn btn-outline-secondary"
+                                                                                      data-bs-dismiss="modal">Batal</button><button type="submit"
+                                                                                                  class="btn btn-primary">Simpan</button></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </main>
+
+                        @section Scripts{
+                            <partial name="_ValidationScriptsPartial" />
+                        }

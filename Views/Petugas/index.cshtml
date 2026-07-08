@@ -1,0 +1,199 @@
+@model IEnumerable<MonitoringSampahSmartCity.Models.Petugas>
+<main class="dashboard-content">
+    <div class="container-fluid px-3 px-lg-4 py-4">
+        <div class="page-heading">
+            <div class="page-heading-copy">
+                <span class="page-icon"><i class="bi bi-table" aria-hidden="true"></i></span>
+                <div>
+                    <p class="eyebrow mb-1">Data</p>
+                    <h1 class="h3 mb-1">Petugas</h1>
+                    <p class="text-muted mb-0">Kelola informasi data petugas diantaranya nama petugas beserta
+                        area kerja.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success" role="alert"><strong>Success : </strong>@TempData["Success"]
+            </div>
+
+        }
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2 class="h5 mb-1 section-title">
+                        <a asp-controller="Petugas" asp-action="Create" class="btn btn-primary">
+                            Tambah Data
+                        </a>
+                    </h2>
+                    <p class="text-muted mb-0">Kelola data petugas berdasarkan nama petugas beserta area kerjanya.</p>
+                </div><input class="form-control form-control-sm table-search" type="search" placeholder="Pencarian"
+                             data-table-search="petugasTabel" aria-label="Pencarian">
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0" id="petugasTabel" data-searchable-table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th><i class="bi bi-people"></i>
+                                Nama Petugas</th>
+                                <th><i class="bi bi-geo-alt"></i> Area Kerja</th>
+                                <th class="text-center"><i class="bi bi-gear"></i> Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                int no = 1;
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@no</td>
+                                        <td>@item.NamaPetugas</td>
+                                        <td> @item.AreaKerja</td>
+                                        <td class="text-center">
+
+                                            <a asp-action="Edit" asp-route-id="@item.PetugasId" class="btn btn-warning btn-sm">
+
+                                                <i class="bi bi-pencil-square"></i>
+
+                                            </a>
+
+                                            <button type="button" class="btn btn-danger btn-sm btn-delete" data-bs-toggle="modal"
+                                                    data-bs-target="#deleteModal" data-id="@item.PetugasId"
+                                                    data-nama-petugas="@item.NamaPetugas" data-area-kerja="@item.AreaKerja">
+
+                                                <i class="bi bi-trash"></i>
+
+                                            </button>
+
+                                        </td>
+                                    </tr>
+                                    no++;
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center">
+                                        Belum ada data.
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+                </div>
+            </section>
+            <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+
+                <div class="modal-dialog modal-dialog-centered">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h5 class="modal-title">
+
+                                Konfirmasi Penghapusan
+
+                            </h5>
+
+                            <button type="button" class="btn-close" data-bs-dismiss="modal">
+                            </button>
+
+                        </div>
+
+                        <div class="modal-body">
+
+                            <p>
+
+                                Apakah Anda yakin ingin menghapus data petugas ini ?
+
+                            </p>
+
+                            <table class="table table-borderless">
+
+                                <tr>
+
+                                    <th>Nama Petugas</th>
+
+                                    <td id="deleteNamaPetugas"></td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>Lokasi</th>
+
+                                    <td id="deleteAreaKerja"></td>
+
+                                </tr>
+
+                            </table>
+                            <p>
+
+                                Data yang telah dihapus tidak dapat dikembalikan.
+
+                            </p>
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+
+                                Batal
+
+                            </button>
+
+                            <form asp-action="Delete" method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" id="deleteId" name="id" />
+
+                                <button type="submit" class="btn btn-danger">
+
+                                    Hapus
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    @section Scripts {
+
+        <script>
+
+            const deleteModal = document.getElementById('deleteModal');
+
+            deleteModal.addEventListener('show.bs.modal', function (event) {
+
+                const button = event.relatedTarget;
+
+                document.getElementById("deleteId").value =
+                    button.getAttribute("data-id");
+
+                document.getElementById("deleteNamaPetugas").innerHTML =
+                    ": " + button.getAttribute("data-nama-petugas");
+
+                document.getElementById("deleteAreaKerja").innerHTML =
+                    ": " + button.getAttribute("data-area-kerja");
+
+            });
+
+        </script>
+
+    }

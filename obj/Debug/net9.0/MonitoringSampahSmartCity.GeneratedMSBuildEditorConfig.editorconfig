@@ -1,0 +1,131 @@
+is_global = true
+build_property.TargetFramework = net9.0
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v9.0
+build_property.RootNamespace = MonitoringSampahSmartCity
+build_property.RootNamespace = MonitoringSampahSmartCity
+build_property.ProjectDir = D:\kuliah\Sem.4\OOP\Project\MonitoringSampahSmartCity\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\kuliah\Sem.4\OOP\Project\MonitoringSampahSmartCity
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/Account/login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxsb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/Account/register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxyZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/Dashboard/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXGluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/LaporanPengangkutan/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFwb3JhblBlbmdhbmdrdXRhblxpbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/LaporanPengangkutan/print.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFwb3JhblBlbmdhbmdrdXRhblxwcmludC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/Petugas/create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGV0dWdhc1xjcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/Petugas/edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGV0dWdhc1xlZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/Petugas/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGV0dWdhc1xpbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/PrioritasPengangkutan/detail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJpb3JpdGFzUGVuZ2FuZ2t1dGFuXGRldGFpbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/PrioritasPengangkutan/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJpb3JpdGFzUGVuZ2FuZ2t1dGFuXGluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/RiwayatPengangkutan/create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUml3YXlhdFBlbmdhbmdrdXRhblxjcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/RiwayatPengangkutan/edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUml3YXlhdFBlbmdhbmdrdXRhblxlZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/RiwayatPengangkutan/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUml3YXlhdFBlbmdhbmdrdXRhblxpbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/TempatSampah/create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVtcGF0U2FtcGFoXGNyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/TempatSampah/edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVtcGF0U2FtcGFoXGVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/TempatSampah/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVtcGF0U2FtcGFoXGluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/User/create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxjcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/User/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxpbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/kuliah/Sem.4/OOP/Project/MonitoringSampahSmartCity/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-2i6f3kzg5m

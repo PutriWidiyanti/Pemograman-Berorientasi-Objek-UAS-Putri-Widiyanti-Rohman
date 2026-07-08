@@ -1,0 +1,86 @@
+@model MonitoringSampahSmartCity.Models.TempatSampah
+<main class="dashboard-content">
+    <div class="container-fluid px-3 px-lg-4 py-4">
+        <div class="page-heading">
+            <div class="page-heading-copy">
+                <span class="page-icon"><i class="bi bi-ui-checks-grid" aria-hidden="true"></i></span>
+                <div>
+                    <p class="eyebrow mb-1">Edit</p>
+                    <h1 class="h3 mb-1">Edit Data Tempat Sampah</h1>
+                    <p class="text-muted mb-0">Perbarui informasi tempat sampah untuk memastikan data kapasitas, volume,
+                        dan status selalu akurat.</p>
+                    </div>
+                </div>
+
+            </div>
+            <section class="row g-3">
+
+                <form id="editForm" class="panel needs-validation" asp-controller="TempatSampah" asp-action="Edit"
+                      method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="h5 mb-1 section-title"><i class="bi bi-ui-checks-grid"
+                                                                     aria-hidden="true"></i><span>Form Edit</span></h2>
+                                <p class="text-muted mb-0">Ubah data yang diperlukan dan simpan perubahan untuk memperbarui
+                                    informasi tempat sampah.</p>
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                                <input asp-for="TempatSampahId" type="hidden" />
+                                <div class="col-12"><label asp-for="Nama" class="form-label">Nama</label><input asp-for="Nama"
+                                                                                                                    class="form-control" required>
+                                    <span asp-validation-for="Nama" class="text-danger"></span>
+                                </div>
+                                <div class="col-12"><label asp-for="Lokasi" class="form-label">Lokasi</label><textarea
+                                    asp-for="Lokasi" class="form-control" rows="5" required></textarea>
+                                    <span asp-validation-for="Lokasi" class="text-danger"></span>
+                                </div>
+                                <div class="col-12"><label asp-for="Kapasitas" class="form-label">Kapasitas (dalam bentuk
+                                    Liter)</label><input asp-for="Kapasitas" class="form-control" type="number" min="10"
+                                                         max="5000" required>
+                                    <span asp-validation-for="Kapasitas" class="text-danger"></span>
+                                </div>
+                                <div class="col-12"><label asp-for="VolumeSaatIni" class="form-label">Volume Saat Ini (dalam bentuk
+                                    %)</label><input asp-for="VolumeSaatIni" class="form-control" type="number" min="1"
+                                                     max="100" required>
+                                    <span asp-validation-for="VolumeSaatIni" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end mt-4">
+                                <div class="d-flex gap-2">
+                                    <a asp-action="Index" asp-controller="TempatSampah" class="btn btn-outline-secondary">
+
+                                        Kembali
+
+                                    </a><span></span>
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                            data-bs-target="#confirmModal"><i class="bi bi-send" aria-hidden="true"></i> Ubah
+                                        Data</button>
+                                    </div>
+
+                                </div>
+                                <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel"
+                                     aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h2 class="modal-title h5" id="confirmModalLabel">Konfirmasi Perubahan</h2><button
+                                                type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">Apakah Anda yakin ingin menyimpan perubahan pada data tempat sampah
+                                                ini ?</div>
+                                                <div class="modal-footer"><button type="button" class="btn btn-outline-secondary"
+                                                                                      data-bs-dismiss="modal">Batal</button><button type="submit"
+                                                                                                  class="btn btn-primary">Simpan Perubahan</button></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </main>
+
+                        @section Scripts{
+                            <partial name="_ValidationScriptsPartial" />
+                        }

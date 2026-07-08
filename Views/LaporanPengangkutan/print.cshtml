@@ -1,0 +1,92 @@
+@model List<RiwayatPengangkutan>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Laporan Pengangkutan</title>
+
+    <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 30px;
+            }
+
+            h2 {
+                text-align: center;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+
+            table,
+            th,
+            td {
+                border: 1px solid black;
+            }
+
+            th,
+            td {
+                padding: 8px;
+            }
+    </style>
+</head>
+
+<body>
+
+    <h2>LAPORAN PENGANGKUTAN SAMPAH</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Tanggal</th>
+                <th>Tempat Sampah</th>
+                <th>Lokasi</th>
+                <th>Petugas</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int no = 1;
+            }
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@no</td>
+                    <td>@item.TanggalAngkut.ToString("dd/MM/yyyy")</td>
+                    <td>@item.TempatSampah?.Nama</td>
+                    <td>@item.TempatSampah?.Lokasi</td>
+                    <td>@item.Petugas?.NamaPetugas</td>
+                </tr>
+
+                no++;
+            }
+        </tbody>
+    </table>
+
+    <!-- Script ditempatkan di paling bawah body -->
+    <script>
+            window.onload = function () {
+                window.print();
+            };
+    </script>
+
+</body>
+
+</html>
+
+<script>
+    window.onload = function () {
+        window.print();
+    };
+</script>

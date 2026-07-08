@@ -1,0 +1,130 @@
+@model IEnumerable<PrioritasPengangkutanViewModel>
+<main class="dashboard-content">
+    <div class="container-fluid px-3 px-lg-4 py-4">
+        <div class="page-heading">
+            <div class="page-heading-copy">
+                <span class="page-icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <div>
+                    <p class="eyebrow mb-1">Data</p>
+                    <h1 class="h3 mb-1">Prioritas Pengangkutan</h1>
+                    <p class="text-muted mb-0">Kelola informasi yang dapat mengurutkan tempat
+                        sampah yang harus diangkut terlebih dahulu.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2 class="h5 mb-1 section-title"><i class="bi bi-table" aria-hidden="true"></i><span>Prioritas
+                        Pengangkutan</span></h2>
+                        <p class="text-muted mb-0">Data Pengangkutan Sampah berdasarkan Prioritas.</p>
+                    </div><input class="form-control form-control-sm table-search" type="search" placeholder="Pencarian"
+                                 data-table-search="prioritasPengangkutanTabel" aria-label="Pencarian">
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" id="prioritasPengangkutanTabel" data-searchable-table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th><i class="bi bi-people"></i>
+                                    Nama</th>
+                                    <th><i class="bi bi-geo-alt"></i> Lokasi</th>
+                                    <th><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Volume</th>
+                                    <th><i class="bi bi-slash-circle" aria-hidden="true"></i> Hari Tidak Diangkut</th>
+                                    <th><i class="bi bi-speedometer2" aria-hidden="true"></i> Skor</th>
+                                    <th><i class="bi bi-bag-check" aria-hidden="true"></i> Status</th>
+                                    <th class="text-center"><i class="bi bi-gear"></i> Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    int no = 1;
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@no</td>
+                                            <td>@item.Nama</td>
+                                            <td> @item.Lokasi</td>
+                                            <td>
+
+                                                @{
+                                                    string color = "#198754";
+
+                                                    if (item.VolumeSaatIni >= 80)
+                                                    {
+                                                        color = "#dc3545";
+                                                    }
+                                                    else if (item.VolumeSaatIni >= 60)
+                                                    {
+                                                        color = "#fd7e14";
+                                                    }
+                                                    else if (item.VolumeSaatIni >= 40)
+                                                    {
+                                                        color = "#ffc107";
+                                                    }
+                                                }
+
+                                                <div class="volume-wrapper">
+
+                                                    <div class="donut" style="--percent:@item.VolumeSaatIni;
+                                                        --color:@color;">
+
+                                                        <span>@item.VolumeSaatIni%</span>
+
+                                                    </div>
+                                                    <span class="fw-bold">
+
+                                                        @item.VolumeSaatIni %
+
+                                                    </span>
+
+                                                </div>
+
+                                            </td>
+                                            <td align="center"> @item.HariTidakDiangkut Hari</td>
+                                            <td align="center"> @item.SkorPrioritas</td>
+                                            <td>
+                                                @if (item.Status == "Prioritas Tinggi")
+                                                {
+                                                    <span class="badge bg-danger">@item.Status</span>
+                                                }
+                                                else if (item.Status == "Sedang")
+                                                {
+                                                    <span class="badge bg-warning text-dark">@item.Status</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-success">@item.Status</span>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                <a asp-action="Detail" asp-route-id="@item.TempatSampahId" class="btn btn-info btn-sm">
+
+                                                    <i class="bi bi-eye"></i> Detail
+
+                                                </a>
+
+                                            </td>
+                                        </tr>
+                                        no++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center">
+                                            Belum ada data.
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>

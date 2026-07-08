@@ -1,0 +1,236 @@
+@model LaporanPengangkutanViewModel
+
+<main class="dashboard-content">
+    <div class="container-fluid px-3 px-lg-4 py-4">
+
+        <!-- Header -->
+        <div class="page-heading">
+            <div class="page-heading-copy">
+                <span class="page-icon">
+                    <i class="bi bi-file-earmark-text"></i>
+                </span>
+
+                <div>
+                    <p class="eyebrow mb-1">Laporan</p>
+                    <h1 class="h3 mb-1">Laporan Pengangkutan Sampah</h1>
+                    <p class="text-muted mb-0">
+                        Menampilkan laporan pengangkutan berdasarkan periode.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter -->
+        <section class="panel mt-3">
+
+            <div class="panel-header">
+                <div>
+                    <h2 class="h5 mb-1 section-title">
+                        <i class="bi bi-funnel"></i>
+                        Filter Laporan
+                    </h2>
+                </div>
+            </div>
+
+            <div class="p-3">
+
+                <form method="get">
+
+                    <div class="row">
+
+                        <div class="col-md-4">
+
+                            <label class="form-label">
+                                Tanggal Mulai
+                            </label>
+
+                            <input asp-for="TanggalMulai" type="date" class="form-control" />
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <label class="form-label">
+                                Tanggal Selesai
+                            </label>
+
+                            <input asp-for="TanggalSelesai" type="date" class="form-control" />
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <label class="form-label">&nbsp;</label>
+
+                            <div class="d-flex gap-2">
+
+                                <button class="btn btn-primary">
+
+                                    <i class="bi bi-search"></i>
+
+                                    Filter
+
+                                </button>
+
+                                <a asp-action="Index" class="btn btn-secondary">
+
+                                    Reset
+
+                                </a>
+
+                                <a asp-action="ExportPDF"
+                                   asp-route-tanggalMulai="@Model.TanggalMulai?.ToString("yyyy-MM-dd")"
+                                   asp-route-tanggalSelesai="@Model.TanggalSelesai?.ToString("yyyy-MM-dd")"
+                                   target="_blank" class="btn btn-danger">
+
+                                    <i class="bi bi-printer"></i>
+
+                                    Cetak
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- Ringkasan -->
+        <section class="row g-3 mt-2">
+
+            <div class="col-md-4">
+
+                <div class="panel text-center">
+
+                    <h5>Total Pengangkutan</h5>
+
+                    <h2>@Model.Data.Count</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="panel text-center">
+
+                    <h5>Total Tempat Sampah</h5>
+
+                    <h2>@Model.Data.Select(x => x.TempatSampahId).Distinct().Count()</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="panel text-center">
+
+                    <h5>Total Petugas</h5>
+
+                    <h2>@Model.Data.Select(x => x.PetugasId).Distinct().Count()</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Tabel -->
+        <section class="panel mt-3">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2 class="h5 mb-1 section-title">
+
+                        <i class="bi bi-table"></i>
+
+                        Data Laporan
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle mb-0">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>No</th>
+
+                            <th><i class="bi bi-table"></i>Tanggal</th>
+
+                            <th><i class="bi bi-trash"></i>Tempat Sampah</th>
+
+                            <th><i class="bi bi-geo-alt"></i> Lokasi</th>
+
+                            <th><i class="bi bi-people"></i>
+                                Petugas</th>
+
+                                <th><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Volume</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @{
+                                int no = 1;
+                            }
+
+                            @foreach (var item in Model.Data)
+                            {
+
+                                <tr>
+
+                                    <td>@no</td>
+
+                                    <td>@item.TanggalAngkut.ToString("dd MMM yyyy")</td>
+
+                                    <td>@item.TempatSampah?.Nama</td>
+
+                                    <td>@item.TempatSampah?.Lokasi</td>
+
+                                    <td>@item.Petugas?.NamaPetugas</td>
+
+                                    <td>
+
+                                        <span class="badge bg-primary">
+
+                                            @item.TempatSampah?.VolumeSaatIni %
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                no++;
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>

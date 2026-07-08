@@ -1,0 +1,205 @@
+@model PrioritasPengangkutanViewModel
+<main class="dashboard-content">
+    <div class="container-fluid px-3 px-lg-4 py-4">
+        <div class="page-heading">
+            <div class="page-heading-copy">
+                <span class="page-icon"><i class="bi bi-ui-checks-grid" aria-hidden="true"></i></span>
+                <div>
+                    <p class="eyebrow mb-1">Detail</p>
+                    <h1 class="h3 mb-1">Prioritas Pengangkutan</h1>
+                    <p class="text-muted mb-0">Informasi Detail terkait pengangkutan sampah berdasarkan prioritas.</p>
+                </div>
+            </div>
+
+        </div>
+        <section class="row g-3">
+            <div class="col-12 col-xl-6">
+                <div class="panel h-100 text-center profile-card">
+                    <div class="profile-hero">
+                        <h2 class="h5 mb-1">Informasi Tempat Sampah</h2>
+                    </div>
+                    <div class="info-list mt-4 text-start">
+                        <div><span>Nama</span><strong>@Model.Nama</strong></div>
+                        <div><span>Lokasi</span><strong>@Model.Lokasi</strong></div>
+                        <div><span>Kapasitas</span><strong>@Model.Kapasitas Liter</strong></div>
+                        <div><span>Volume Saat Ini</span><strong>@Model.VolumeSaatIni %</strong></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-xl-6">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="h5 mb-1 section-title"><i class="bi bi-clock-history"
+                                                                     aria-hidden="true"></i><span> Analisis Prioritas</span></h2>
+                                <p class="text-muted mb-0">Menampilkan Informasi Analisis Prioritas.</p>
+                            </div>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item"><span class="activity-dot bg-success"></span>
+                                <div>
+                                    <p class="mb-1 fw-semibold">Terakhir Diangkut</p>
+                                    <p class="text-muted small mb-0">@(Model.TerakhirDiangkut?.ToString("dd MMM yyyy")
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ?? "-")</p>
+                                    </div>
+                                </div>
+                                <div class="activity-item"><span class="activity-dot bg-primary"></span>
+                                    <div>
+                                        <p class="mb-1 fw-semibold">Hari Tidak Diangkut</p>
+                                        <p class="text-muted small mb-0"> @Model.HariTidakDiangkut Hari</p>
+                                    </div>
+                                </div>
+                                <div class="activity-item"><span class="activity-dot bg-warning"></span>
+                                    <div>
+                                        <p class="mb-1 fw-semibold">Skor Prioritas</p>
+                                        <p class="text-muted small mb-0"> @Model.SkorPrioritas</p>
+                                    </div>
+                                </div>
+                                <div class="activity-item"><span class="activity-dot bg-primary"></span>
+                                    <div>
+                                        <p class="mb-1 fw-semibold">Status</p>
+                                        @{
+                                            string badgeClass = Model.Status switch
+                                            {
+                                                "Prioritas Tinggi" => "bg-danger",
+                                                "Sedang" => "bg-warning text-dark",
+                                                _ => "bg-success"
+                                            };
+                                        }
+
+                                        <p class="text-muted small mb-0">
+                                            <span class="badge @badgeClass">
+                                                @Model.Status
+                                            </span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+
+                                <div>
+
+                                    <h2 class="h5 mb-1 section-title">
+                                        <i class="bi bi-calculator"></i>
+                                        <span>Perhitungan Skor Prioritas</span>
+                                    </h2>
+
+                                    <p class="text-muted mb-0">
+                                        Informasi Hasil Perhitungan Skor Prioritas.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-0" id="prioritasPengangkutanTabel" data-searchable-table>
+                                    <thead>
+                                        <tr>
+                                            <th>Komponen</th>
+
+                                            <th>Nilai</th>
+
+                                            <th>Bobot</th>
+
+                                            <th>Hasil</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+
+                                            <td>Volume Sampah</td>
+
+                                            <td>@Model.VolumeSaatIni %</td>
+
+                                            <td>60%</td>
+
+                                            <td>@((Model.VolumeSaatIni * 0.6).ToString("N2"))</td>
+
+                                        </tr>
+
+                                        <tr>
+
+                                            <td>Hari Tidak Diangkut</td>
+
+                                            <td>@Model.HariTidakDiangkut Hari</td>
+
+                                            <td>30%</td>
+
+                                            <td>@((Model.HariTidakDiangkut * 5 * 0.3).ToString("N2"))</td>
+
+                                        </tr>
+
+                                        <tr>
+
+                                            <td>Kapasitas</td>
+
+                                            <td>@Model.Kapasitas Liter</td>
+
+                                            <td>10%</td>
+
+                                            <td>@(((double)Model.Kapasitas / 100 * 0.1).ToString("N2"))</td>
+
+                                        </tr>
+
+                                    </tbody>
+                                    <tfoot>
+
+                                        <tr>
+
+                                            <th colspan="3">
+
+                                                Total Skor
+
+                                            </th>
+
+                                            <th>
+
+                                                @Model.SkorPrioritas
+
+                                            </th>
+
+                                        </tr>
+
+                                    </tfoot>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="d-flex justify-content-end mt-4">
+                        <div class="d-flex gap-2">
+                            <a asp-action="Index" class="btn btn-secondary">
+
+                                <i class="bi bi-arrow-left"></i>
+
+                                Kembali
+
+                            </a>
+
+                            <a asp-controller="RiwayatPengangkutan" asp-action="Create"
+                               asp-route-tempatSampahId="@Model.TempatSampahId" class="btn btn-primary">
+
+                                <i class="bi bi-truck"></i>
+
+                                Buat Pengangkutan
+
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+

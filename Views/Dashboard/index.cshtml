@@ -1,0 +1,345 @@
+@model DashboardViewModel
+<main class="dashboard-content">
+    <div class="container-fluid px-3 px-lg-4 py-4">
+        <div class="page-heading">
+            <div class="page-heading-copy">
+                <span class="page-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+                <div>
+                    <p class="eyebrow mb-1">Overview</p>
+                    <h1 class="h3 mb-1">Dashboard</h1>
+                    <p class="text-muted mb-0">Lihat ringkasan data tempat sampah, petugas, pengangkutan hari ini, dan
+                        lokasi yang memerlukan penanganan.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="row g-3 mt-1" aria-label="Dashboard metrics">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card metric-primary">
+                    <div class="metric-top">
+                        <span class="metric-label">Total Tempat Sampah</span>
+                        <span class="metric-icon"><i class="bi bi-trash" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="metric-value">@Model.TotalTempatSampah</div>
+                    <div class="metric-meta">
+                        <span class="text-success">Seluruh Data Terdaftar</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card metric-success">
+                    <div class="metric-top">
+                        <span class="metric-label">Total Petugas</span>
+                        <span class="metric-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="metric-value">@Model.TotalPetugas</div>
+                    <div class="metric-meta">
+                        <span class="text-success">Petugas terdaftar dalam sistem</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card metric-warning">
+                    <div class="metric-top">
+                        <span class="metric-label">Total Pengangkutan Hari Ini</span>
+                        <span class="metric-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="metric-value">@Model.TotalPengangkutanHariIni</div>
+                    <div class="metric-meta">
+                        <span class="text-success">Data pengangkutan tercatat hari ini</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card metric-danger">
+                    <div class="metric-top">
+                        <span class="metric-label">Tempat Sampah yang Perlu Diangkut</span>
+                        <span class="metric-icon"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="metric-value">@Model.TotalPerluDiangkut</div>
+                    <div class="metric-meta">
+                        <span class="text-danger">Volume ≥ 80%</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="row g-3 mt-1">
+
+            <div class="col-12 col-xl-8">
+
+                <div class="panel h-100">
+
+                    <div class="panel-header">
+                        <div>
+
+                            <h2 class="h5 mb-1 section-title">
+                                <i class="bi bi-bar-chart-line"></i>
+                                <span>Grafik Pengangkutan</span>
+                            </h2>
+
+                            <p class="text-muted mb-0">
+                                Jumlah pengangkutan selama 7 hari terakhir.
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <div class="panel-body">
+
+                        <div id="pengangkutanChart"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-xl-4">
+
+                <div class="panel h-100">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="h5 mb-1 section-title">
+                                <i class="bi bi-pie-chart"></i>
+                                <span>Grafik Volume Sampah</span>
+                            </h2>
+
+                            <p class="text-muted mb-0">
+                                Distribusi kondisi tempat sampah.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="volumeChart" class="mx-auto"></div>
+
+                    <div class="legend-list mt-4">
+
+                        <div>
+                            <span class="legend-dot bg-success"></span>
+                            Kosong
+                            <strong>@Model.TempatSampahKosong (@Model.PersenKosong%)</strong>
+                        </div>
+                        <div>
+                            <span class="legend-dot bg-warning"></span>
+                            Setengah Penuh
+                            <strong>@Model.TempatSampahSetengah (@Model.PersenSetengah%)</strong>
+                        </div>
+                        <div>
+                            <span class="legend-dot bg-danger"></span>
+                            Penuh
+                            <strong>@Model.TempatSampahPenuh (@Model.PersenPenuh%)</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+        <section class="panel mt-3">
+            <div class="panel-header">
+                <div>
+                    <h2 class="h5 mb-1 section-title"><i class="bi bi-trash" aria-hidden="true"></i><span>Tempat Sampah
+                        Prioritas</span></h2>
+                        <p class="text-muted mb-0">Daftar List Tempat Sampah yang Menjadi Prioritas.</p>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">No</th>
+                                <th scope="col">Nama</th>
+                                <th scope="col">Lokasi</th>
+                                <th scope="col">Volume</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+
+                                int no = 1;
+
+                            }
+
+                            @foreach (var item in Model.TempatSampahPrioritas)
+
+                            {
+
+                                <tr>
+
+                                    <td>@no</td>
+
+                                    <td>@item.Nama</td>
+
+                                    <td>@item.Lokasi</td>
+
+                                    <td>@item.VolumeSaatIni %</td>
+                                    <td>
+
+                                        @if (item.VolumeSaatIni >= 80)
+
+                                        {
+
+                                            <span class="badge bg-danger">
+
+                                                Prioritas
+
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                </tr>
+
+                                no++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+    @section Scripts{
+
+        <script>
+
+            document.addEventListener("DOMContentLoaded", function () {
+
+                // ===========================
+                // BAR CHART PENGANGKUTAN
+                // ===========================
+
+                var barOptions = {
+
+                    chart: {
+                        type: 'bar',
+                        height: 320,
+                        toolbar: {
+                            show: false
+                        }
+                    },
+
+                    series: [{
+                        name: 'Pengangkutan',
+                        data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.DataPengangkutan))
+                                                                                                                                                                                                                                                                                                                                                            }],
+
+                    xaxis: {
+                        categories: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.LabelPengangkutan))
+                                                                                                                                                                                                                                                                                                                                                            },
+
+                    colors: ['#0d6efd'],
+
+                    plotOptions: {
+                        bar: {
+                            borderRadius: 8,
+                            columnWidth: '45%'
+                        }
+                    },
+
+                    dataLabels: {
+                        enabled: true
+                    }
+
+                };
+
+                new ApexCharts(
+                    document.querySelector("#pengangkutanChart"),
+                    barOptions
+                ).render();
+
+
+
+                // ===========================
+                // DONUT CHART
+                // ===========================
+
+                var donutOptions = {
+
+                    chart: {
+                        type: 'donut',
+                        height: 300
+                    },
+
+                    series: [
+                                                                                                                                                                                                                                                                                                                                                                @Model.TempatSampahKosong,
+                                                                                                                                                                                                                                                                                                                                                                @Model.TempatSampahSetengah,
+                        @Model.TempatSampahPenuh
+                    ],
+
+                    labels: [
+                        'Kosong',
+                        'Setengah',
+                        'Penuh'
+                    ],
+
+                    colors: [
+                        '#198754',
+                        '#ffc107',
+                        '#dc3545'
+                    ],
+
+                    legend: {
+                        show: false
+                    },
+
+                    dataLabels: {
+                        enabled: false
+                    },
+
+                    plotOptions: {
+
+                        pie: {
+
+                            donut: {
+
+                                size: '72%',
+
+                                labels: {
+
+                                    show: true,
+
+                                    total: {
+
+                                        show: true,
+
+                                        showAlways: true,
+
+                                        label: 'Total',
+
+                                        formatter: function () {
+
+                                            return @Model.TotalTempatSampah;
+
+                                        }
+
+                                    }
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                };
+
+                new ApexCharts(
+                    document.querySelector("#volumeChart"),
+                    donutOptions
+                ).render();
+
+            });
+
+        </script>
+
+    }
